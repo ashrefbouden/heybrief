@@ -83,8 +83,19 @@ export async function executeOps(
           results.push({ op, ok: true });
           break;
         case 'delete-issue':
-          await jira.deleteIssue(op.issueKey);
-          results.push({ op, ok: true });
+          try {
+            await jira.deleteIssue(op.issueKey);
+            results.push({ op, ok: true });
+          } catch (e) {
+            // Many sites only let admins delete issues. Undo still has to take the follow-up off the
+            // board, so close it instead and leave a note saying why (found live on a default scheme).
+            if (!/permission/i.test(e instanceof Error ? e.message : String(e))) throw e;
+            const done = pickTransition(await jira.getTransitions(op.issueKey), { type: 'transition', issueKey: op.issueKey, toCategory: 'done' });
+            if (!done) throw e;
+            await jira.transition(op.issueKey, done.id);
+            await jira.addComment(op.issueKey, `Closed by HeyBrief Undo: this follow-up was created by a change that was undone. (Deleting issues is not allowed on this site.)`);
+            results.push({ op, ok: true, error: 'closed instead of deleted: no delete permission' });
+          }
           break;
         case 'assign': {
           const before = await jira.getIssue(op.issueKey);

@@ -104,3 +104,25 @@ describe('response plan for a vendor outage', () => {
     expect(withResponsePlan(a0, [due], NOW, ME.accountId)).toBe(a0);
   });
 });
+
+describe('undo on a site that forbids deleting issues', () => {
+  it('closes the created follow-up instead, and says so on the receipt', async () => {
+    const { makeDeps } = await import('../src/engine/testing/fakes');
+    const { HeyBrief } = await import('../src/engine/heybrief');
+    const { listReceiptViews, undoReceipt } = await import('../src/engine/confirm');
+    const { deps, jira } = makeDeps([{ ...P1, reporter: LINA }], NOW, [ME, LINA]);
+    const hb = new HeyBrief(deps);
+    const a = await hb.alerts(ME.accountId, {});
+    await hb.confirm(ME.accountId, 'yes', a.pendingId);
+    const review = [...jira.issues.values()].find((i) => i.summary.startsWith('Post-incident review'))!;
+    jira.deleteIssue = async () => {
+      throw new Error('you lack permission to delete issues');
+    };
+    const [r] = await listReceiptViews(deps, ME.accountId);
+    const out = await undoReceipt(deps, ME.accountId, r.id);
+    expect(out.every((x) => x.ok)).toBe(true);
+    expect(jira.issues.get(review.key)!.statusCategory).toBe('done');
+    expect(out.find((x) => x.op.type === 'delete-issue')!.error).toMatch(/closed instead of deleted/);
+    expect(jira.issues.get('X-1')!.assignee).toBeUndefined();
+  });
+});
