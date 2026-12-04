@@ -40,7 +40,7 @@ src/doors/         rovo.ts (actions = MCP tools), resolvers.ts (voice page, gadg
 src/frontend/      UI Kit: gadget.tsx, settings.tsx
   voice/           voice console (plain DOM): ui.ts, listeners.ts (dictation / Web Speech), forge.ts, local.ts + proto.ts
 scripts/           build-voice.mjs: builds static/voice/build (Forge) and dist/heybrief-voice.html (prototype)
-test/              Vitest, 205 tests
+test/              Vitest, 206 tests
 docs/              JUDGE_SCRIPT.md (5-minute judge test), ROADMAP_SIRI.md (after Codegeist, not shipped)
 ```
 
@@ -54,6 +54,10 @@ forge deploy && forge install --site <your-site>.atlassian.net --product jira
 ```
 
 The manifest validates against `@forge/manifest`'s JSON schema. `forge lint` needs `forge login`.
+
+## Measured payoff
+
+An unowned P1 handled in about 5.6 s by voice versus about 43 s by clicking, and a three-issue standup update in 16 to 18 s versus about 38 s: our own timing on Jira Cloud, method and limits in [docs/TIMINGS.md](docs/TIMINGS.md).
 
 ## Response plan
 
@@ -69,7 +73,7 @@ Nothing beyond **Load demo data** (voice page side panel, or Personal settings >
 
 ## Verified live (13-14 Nov 2026, demo site, through Atlassian MCP)
 
-my-day, read-issue, risk-radar, explain-risk, urgent-alerts (French), voice-standup + confirm-change (a real write after "yes", and a cancel that changed nothing). 205 unit tests, all green (`npm run check`).
+my-day, read-issue, risk-radar, explain-risk, urgent-alerts (French), voice-standup + confirm-change (a real write after "yes", and a cancel that changed nothing). 206 unit tests, all green (`npm run check`).
 
 ## Voice in English, French and Arabic
 
