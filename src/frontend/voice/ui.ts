@@ -911,7 +911,7 @@ export function mountConsole(root: HTMLElement, backend: Backend, listener: List
       }
       box.append(top);
       const said = el('div', 'hb-rec-said');
-      said.append(el('span', 'hb-rec-label', t.youSaid));
+      said.append(el('span', 'hb-rec-label', r.kind === 'alert' ? t.kind.alert : t.youSaid));
       const heard = el('q', 'hb-heard', r.heard);
       heard.dir = 'auto';
       said.append(heard);

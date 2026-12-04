@@ -83,7 +83,7 @@ function Receipt({ r, onUndo, busy, s, lang }: { r: ReceiptView; onUndo: () => v
           )}
         </Inline>
         <Text size="small" color="color.text.subtle">
-          <Text as="strong">{s.youSaid}:</Text> “{r.heard}”
+          <Text as="strong">{r.kind === 'alert' ? s.kind.alert : s.youSaid}:</Text> “{r.heard}”
         </Text>
         {r.writeMs !== undefined && (
           <Text size="small" color="color.text.success">
