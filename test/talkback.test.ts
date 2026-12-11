@@ -3,6 +3,7 @@ import { HeyBrief } from '../src/engine/heybrief';
 import { wordCount } from '../src/engine/speak';
 import { parseUpdate } from '../src/engine/talkback/parse';
 import { planTalkback } from '../src/engine/talkback/plan';
+import { viewReceipt } from '../src/engine/receipt';
 import { demo, ME } from './helpers';
 
 const JUDGE = "I finished MP-12, MP-15 is blocked on legal, I'll pick up MP-9 today";
@@ -109,7 +110,10 @@ describe('talk-back standup end to end (judge script step 6)', () => {
     expect(jira.writes()).toEqual([]);
 
     const done = await hb.confirm(ME.accountId, 'yes', proposed.pendingId);
-    expect(done.speech).toBe('Done. 3 changes saved.');
+    // What you hear matches the receipt you see: one count, one line per change.
+    expect(done.speech).toBe('Done. 6 changes saved.');
+    const lines = viewReceipt((done as any).receipt ?? (await deps.store.get<any[]>(`receipts:${ME.accountId}`))![0]).lines;
+    expect(lines.filter((l) => l.ok)).toHaveLength(6);
 
     expect(jira.issues.get('MP-12')!.status).toBe('Done');
     expect(jira.issues.get('MP-15')!.status).toBe('Blocked');

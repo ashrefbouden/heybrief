@@ -50,7 +50,8 @@ describe('Risk Radar flow (judge script steps 3 to 5)', () => {
     expect(why.pendingId).toBe(r.pendingId);
 
     const yes = await hb.confirm(ME.accountId, 'yes', r.pendingId);
-    expect(yes.speech).toBe('Done. 1 change saved. MP-901.');
+    // The spoken count matches the receipt: one line per change (follow-up created + audit comment).
+    expect(yes.speech).toBe('Done. 2 changes saved. MP-901.');
     const created = jira.issues.get('MP-901')!;
     expect(created.summary).toBe('Unblock MP-42: Renew SSO certificate');
     expect(created.blocks).toEqual(['MP-42']);
@@ -66,7 +67,7 @@ describe('Siri routing', () => {
     expect((await hb.route(ME.accountId, "what's at risk this week?")).speech).toMatch(/^3 risks this week/);
     const tb = await hb.route(ME.accountId, 'I finished MP-12');
     expect(tb.speech).toMatch(/^1 change\. MP-12 to Done\./);
-    expect((await hb.route(ME.accountId, 'yes')).speech).toBe('Done. 1 change saved.');
+    expect((await hb.route(ME.accountId, 'yes')).speech).toBe('Done. 2 changes saved.'); // same count as the receipt lines
     expect(jira.issues.get('MP-12')!.status).toBe('Done');
   });
 

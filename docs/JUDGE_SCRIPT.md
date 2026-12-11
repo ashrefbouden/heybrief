@@ -18,13 +18,13 @@ Open **Apps > HeyBrief** in the Jira top bar. Allow the microphone if asked.
 | # | Say or type | What you should see |
 |---|---|---|
 | 1 | "Brief me" | A spoken brief under 60 words: your issues ranked by urgency, who is waiting on you, and one decision about the top risk. Every item names its issue key. |
-| 2 | "What's at risk this week?" | Three risks. The top one is the issue blocked 6 days that holds up two others, labelled **confirmed**. Overload and due-soon risks are labelled as **estimates**. A yes card proposes one fix and lists exactly what it would change. |
+| 2 | "What's at risk this week?" | Two or three risks (depending on what else is in the project). The top one is the issue blocked 6 days that holds up two others, labelled **confirmed**. Overload and due-soon risks are labelled as **estimates**. A yes card proposes one fix and lists exactly what it would change. |
 | 3 | "Why?" | The rule that fired and the issues that prove it. The proposed fix stays open. |
 | 4 | Click **Yes, do it** (or say "yes") | A follow-up issue is created and linked. The Receipt shows it, with Undo. |
-| 5 | "I finished -12, -15 is blocked on legal, I'll pick up -9 today" (with your project key) | The yes card lists the changes: one Done, one Blocked plus flag, the owner notified, one In Progress, and (only if a Confluence space is set in HeyBrief settings) a standup note. Nothing has changed in Jira yet. |
+| 5 | "I finished -12, -15 is blocked on legal, I'll pick up -9 today" (with your project key) | The yes card lists the changes: one Done, one Blocked plus flag, one In Progress, and (only if a Confluence space is set in HeyBrief settings) a standup note. If the blocked issue belongs to someone else, its owner is notified too. Nothing has changed in Jira yet. |
 | 6 | Say "yes" | Team pulse updates live: changed rows flash. Each issue gets an audit comment naming you. |
 | 7 | Click **Undo** on that receipt | The statuses and the flag go back. Undo on step 4's receipt deletes the follow-up it created. Audit comments stay. |
-| 8 | Switch to **FR** or **عربي** and ask "Quels risques ?" or "ما هي المخاطر؟" | The answer, the yes card and the whole page switch language. Arabic switches the page to right to left. |
+| 8 | Pick **FR** or **عربي** at the top first, then ask "Quels risques ?" or "ما هي المخاطر؟" | The answer, the yes card and the whole page switch language. Arabic switches the page to right to left. |
 | 9 | Click **Simulate P1 outage** (top right, admins) | It creates a real unassigned Highest-priority "Checkout API down in production" issue. Within seconds: a Heads-up banner and chime, spoken once, proposing a **response plan**: assign it to you, start it, tell the team, open a post-incident review (and name the release at risk if the project has one shipping this week). Say yes, then Undo it from the receipt: the review issue is deleted too. |
 | 10 | Optional, admins: **Personal settings > HeyBrief > Outside incidents** on | When a public status page (GitHub, Cloudflare, Vercel...) reports an outage, and an open issue names that service, HeyBrief interrupts and proposes a note on that issue. Off by default. |
 

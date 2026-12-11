@@ -175,19 +175,15 @@ export async function resolvePending(
 
   const ok = results.filter((r) => r.ok).length;
   const failed = results.length - ok;
-  const changed = countChangedIssues(results);
   const created = results.find((r) => r.createdKey)?.createdKey;
   if (failed === 0) {
-    const speech = created ? `${t.saved(changed || 1)} ${created}.` : t.saved(changed || ok);
+    // Same count as the receipt shows (one line per successful change, audit comments hidden),
+    // so what you hear matches what you see.
+    const shown = viewReceipt(receipt).lines.filter((l) => l.ok).length || ok;
+    const speech = created ? `${t.saved(shown)} ${created}.` : t.saved(shown);
     return { status: 'saved', speech, receipt };
   }
   return { status: 'partial', speech: t.savedPartial(ok, failed), receipt };
-}
-
-function countChangedIssues(results: OpResult[]): number {
-  const keys = new Set<string>();
-  for (const r of results) if (r.ok && 'issueKey' in r.op && r.op.type !== 'notify') keys.add(r.op.issueKey);
-  return keys.size;
 }
 
 async function saveReceipt(deps: Pick<Deps, 'store'>, receipt: Receipt): Promise<void> {
