@@ -26,7 +26,7 @@ HeyBrief is a Forge app that **exposes its own MCP server** with the `rovo:mcp` 
 | `urgent-alerts` | proposes | Unowned P1, vendor outage on open work, blocker before a deadline; proposes one response plan |
 | `confirm-change` | **writes** | Runs a proposal only when given its `confirmation_id` **and the user's own reply**; anything but yes cancels |
 
-No tool writes directly. A proposing tool returns `proposed_changes` and a `confirmation_id`; the assistant must show the changes to the user and pass back their exact reply with `confirm-change`. The executor re-checks Jira permission before each write, leaves an audit comment naming the user, and saves a receipt that appears in Jira (voice page and dashboard gadget), where **Undo** reverts it.
+No tool writes directly. A proposing tool returns `proposed_changes` and a `confirmation_id`; the assistant must show the changes to the user and pass back their exact reply with `confirm-change`. The executor re-checks Jira permission before each write and leaves an audit comment naming the user. (Receipts with one-click Undo are shown for changes made on the voice page; Undo from the same receipt for MCP and Rovo changes is on the roadmap.)
 
 ## Connect a client (about 2 minutes)
 
