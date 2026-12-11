@@ -10,7 +10,7 @@ HeyBrief is a Forge app that **exposes its own MCP server** with the `rovo:mcp` 
 | The tool handlers | [`src/doors/rovo.ts`](../src/doors/rovo.ts): one thin adapter per tool over the shared engine |
 | The yes gate every write goes through | [`src/engine/confirm.ts`](../src/engine/confirm.ts): single use, per user, 2-minute expiry, anything but yes cancels |
 | Tests for the gate | [`test/confirm.test.ts`](../test/confirm.test.ts), [`test/hardening.test.ts`](../test/hardening.test.ts) |
-| In the demo video | the MCP part near the end: Claude proposes, waits for "yes", Jira changes, Undo from the Jira receipt |
+| In the demo video | the MCP part at 2:22 of https://youtu.be/ZvpPXUqi5O0 |
 | Server URL | `https://mcp.atlassian.com/forge/97ce7671-faa4-49b0-9eb4-30f946f590c9` |
 
 ## The eight tools
