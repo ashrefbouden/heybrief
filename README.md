@@ -13,8 +13,8 @@ One engine, four ways in, all running as the signed-in user so Jira enforces per
 | Door | Module | Runs as |
 |---|---|---|
 | Voice page in Jira | `jira:globalPage` (Custom UI): mic, spoken answers, Yes/Cancel, live board, receipt | `asUser()` |
-| Rovo chat | `rovo:agent` + 7 `action`s | `asUser()` |
-| Claude / any MCP client | `rovo:mcp` (same 7 actions) | `asUser()` |
+| Rovo chat | `rovo:agent` + 8 `action`s | `asUser()` |
+| Claude / any MCP client | `rovo:mcp` (same 8 actions, see [docs/MCP.md](docs/MCP.md)) | `asUser()` |
 | Desk | `jira:dashboardGadget` (drive receipt + Risk Radar), `jira:personalSettingsPage` (projects, demo data) | `asUser()` |
 
 Not shipped: a hands-free phone door is on the roadmap after Codegeist. Its server code is kept and tested but is not exported or in the manifest, so it is not part of this app (`docs/ROADMAP_SIRI.md`).
@@ -73,7 +73,7 @@ Nothing beyond **Load demo data** (voice page side panel, or Personal settings >
 - **No Confluence? Still works.** The standup note is optional: it is skipped until a space key is set in HeyBrief settings. If Confluence is missing or the space is wrong, the receipt says so in plain words and every Jira change still lands.
 - **No permission? Said out loud.** Everything runs as the signed-in user, the executor re-checks permission before each write, and a refused change shows "you do not have permission for this in Jira", never raw HTTP text.
 
-## Verified live (13-14 Nov 2026, demo site, through Atlassian MCP)
+## Verified live (13-14 Nov 2026, demo site, through Atlassian MCP; details in [docs/MCP.md](docs/MCP.md))
 
 my-day, read-issue, risk-radar, explain-risk, urgent-alerts (French), voice-standup + confirm-change (a real write after "yes", and a cancel that changed nothing). 206 unit tests, all green (`npm run check`).
 

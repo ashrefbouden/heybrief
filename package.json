@@ -9,7 +9,7 @@
     "check": "npm run typecheck && npm test && npm run build",
     "lint": "forge lint"
   },
-  "license": "UNLICENSED",
+  "license": "MIT",
   "dependencies": {
     "@forge/api": "^8.5.0",
     "@forge/bridge": "^7.3.0",
